@@ -1,0 +1,16 @@
+node_modules/
+artifacts/
+cache/
+dist/
+types/
+coverage/
+.env
+# Local-chain deployments are throwaway; live-network deployment records should be committed.
+ignition/deployments/chain-31337/
+gpu-miner/esper-token-miner
+# Only the live Base deployment is published; test and failed attempts stay local.
+ignition/deployments/chain-84532/
+ignition/deployments/old-esp-base-sepolia/
+ignition/deployments/failed-attempt-base-no-eth/
+.DS_Store
+!ignition/deployments/chain-8453/artifacts/

@@ -1,0 +1,48 @@
+{
+  "name": "espercoin-token",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EsperCoin (ESPER): a mineable ERC-20 token with a Metal GPU miner",
+  "type": "module",
+  "scripts": {
+    "setup": "hardhat keystore set DEPLOYER_PRIVATE_KEY",
+    "mine": "hardhat run scripts/mine.ts --network base",
+    "local": "node scripts/local.mjs",
+    "build": "hardhat build",
+    "test": "hardhat test",
+    "deploy:local": "hardhat ignition deploy ignition/modules/EsperCoin.ts --network localhost --reset",
+    "deploy:sepolia": "hardhat ignition deploy ignition/modules/EsperCoin.ts --network sepolia --build-profile production",
+    "deploy:base": "hardhat ignition deploy ignition/modules/EsperCoin.ts --network base --build-profile production",
+    "deploy:mainnet": "hardhat ignition deploy ignition/modules/EsperCoin.ts --network mainnet --build-profile production",
+    "node": "hardhat node",
+    "deploy:base-sepolia": "hardhat ignition deploy ignition/modules/EsperCoin.ts --network baseSepolia --build-profile production",
+    "mine:local": "hardhat run scripts/mine.ts --network localhost",
+    "mine:sepolia": "hardhat run scripts/mine.ts --network sepolia",
+    "mine:base-sepolia": "hardhat run scripts/mine.ts --network baseSepolia",
+    "mine:base": "hardhat run scripts/mine.ts --network base",
+    "mine:mainnet": "hardhat run scripts/mine.ts --network mainnet",
+    "verify:base-sepolia": "hardhat ignition verify chain-84532 --network baseSepolia --build-profile production",
+    "verify:base": "hardhat ignition verify chain-8453 --network base --build-profile production",
+    "key": "hardhat keystore set DEPLOYER_PRIVATE_KEY",
+    "keys": "hardhat keystore list",
+    "etherscan-key": "hardhat keystore set ETHERSCAN_API_KEY",
+    "wallet": "node scripts/wallet.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.11",
+    "hardhat": "^3.22.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/proc/espercoin-miner"
+  },
+  "homepage": "https://proc.github.io/espercoin/"
+}
